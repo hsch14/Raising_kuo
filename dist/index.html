@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#6d55a1" />
+    <meta name="description" content="한신꿈길 식당을 방문하고 쿠오를 키우는 모바일 웹게임" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>쿠오 키우기</title>
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main class="app-shell" aria-label="쿠오 키우기 게임">
+      <header class="app-header">
+        <a class="brand" href="#home" aria-label="쿠오 홈으로 이동">
+          <span class="brand-mark" aria-hidden="true">꿈</span>
+          <span><strong>쿠오 키우기</strong><small>한신꿈길</small></span>
+        </a>
+        <button class="icon-button" id="soundButton" type="button" aria-label="효과음 켜기" aria-pressed="false">♪</button>
+      </header>
+
+      <div id="screen" class="screen" aria-live="polite"></div>
+
+      <nav class="bottom-nav" aria-label="주 메뉴">
+        <button class="nav-item is-active" data-route="home" type="button">
+          <span class="nav-icon" aria-hidden="true">⌂</span><span>쿠오</span>
+        </button>
+        <button class="nav-item" data-route="stores" type="button">
+          <span class="nav-icon" aria-hidden="true">⌖</span><span>꿈길</span>
+        </button>
+        <button class="nav-item" data-route="missions" type="button">
+          <span class="nav-icon" aria-hidden="true">✦</span><span>미션</span>
+        </button>
+        <button class="nav-item" data-route="dex" type="button">
+          <span class="nav-icon" aria-hidden="true">▦</span><span>도감</span>
+        </button>
+      </nav>
+    </main>
+
+    <div id="modalRoot"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>

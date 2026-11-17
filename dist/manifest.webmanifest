@@ -1,0 +1,9 @@
+{
+  "name": "쿠오 키우기 · 한신꿈길",
+  "short_name": "쿠오 키우기",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f0e8",
+  "theme_color": "#6d55a1",
+  "lang": "ko"
+}
