@@ -125,8 +125,8 @@ button { color: inherit; }
   font-size: 14px; font-weight: 700; text-align: center;
 }
 
-.kuo-wrap { position: relative; z-index: 2; width: 250px; margin: 2px auto -2px; cursor: pointer; }
-.kuo-wrap svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 12px 9px rgba(57, 41, 73, .12)); }
+.kuo-wrap { position: relative; z-index: 2; width: 285px; margin: -5px auto -24px; cursor: pointer; }
+.kuo-image { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 12px 9px rgba(57, 41, 73, .12)); }
 .kuo-wrap.is-happy { animation: happyHop .65s ease; }
 .kuo-wrap.is-eating { animation: eatBounce .9s ease; }
 @keyframes happyHop { 30% { transform: translateY(-18px) rotate(-3deg); } 60% { transform: translateY(0) rotate(3deg); } }
@@ -227,8 +227,8 @@ button { color: inherit; }
 .feed-stage .food-orb { margin: 0 auto 5px; width: 85px; height: 85px; border-radius: 28px; font-size: 46px; }
 .feed-stage h3 { margin: 10px 0 4px; font-family: "Jua", sans-serif; font-size: 23px; font-weight: 400; }
 .feed-stage p { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
-.feed-kuo { width: 180px; margin: 0 auto; }
-.feed-kuo svg { width: 100%; }
+.feed-kuo { width: 190px; margin: -18px auto -23px; }
+.feed-kuo .kuo-image { width: 100%; }
 
 .celebration { text-align: center; }
 .celebration .spark { font-size: 36px; animation: spark 1s ease infinite alternate; }

@@ -63,38 +63,14 @@ function uniqueVisitedIds() {
 
 function stageInfo() {
   const count = uniqueVisitedIds().length;
-  if (count >= 6) return { level: 4, name: "한신꿈길 지킴이", next: 6, outfit: "crown" };
-  if (count >= 4) return { level: 3, name: "맛길 친구", next: 6, outfit: "scarf" };
-  if (count >= 2) return { level: 2, name: "동네 탐험가", next: 4, outfit: "bag" };
-  return { level: 1, name: "처음 만난 쿠오", next: 2, outfit: "none" };
+  if (count >= 6) return { level: 4, name: "한신꿈길 지킴이", next: 6 };
+  if (count >= 4) return { level: 3, name: "맛길 친구", next: 6 };
+  if (count >= 2) return { level: 2, name: "동네 탐험가", next: 4 };
+  return { level: 1, name: "처음 만난 쿠오", next: 2 };
 }
 
-function kuoSvg(compact = false) {
-  const stage = stageInfo();
-  const accessory = stage.outfit === "crown"
-    ? '<path d="M101 37 116 13l16 24 23-15 6 32H96z" fill="#f3c95d" stroke="#292633" stroke-width="4" stroke-linejoin="round"/>'
-    : stage.outfit === "scarf"
-      ? '<path d="M84 164c23 13 52 13 75 0l4 17c-27 13-56 13-83 0z" fill="#ef9fc2" stroke="#292633" stroke-width="4"/><path d="M148 178l20 50-20-9-10 12-3-49z" fill="#ef9fc2" stroke="#292633" stroke-width="4"/>'
-      : stage.outfit === "bag"
-        ? '<path d="M68 165c-19 5-28 24-21 43l21-4z" fill="#f3c95d" stroke="#292633" stroke-width="4"/><path d="M61 169c8 3 17 3 25 0" fill="none" stroke="#292633" stroke-width="4"/>'
-        : "";
-  return `<svg viewBox="0 0 230 275" role="img" aria-label="보라색 공룡 캐릭터 쿠오">
-    ${accessory}
-    <path d="M155 51c11-25 29-34 43-26l-2 33c18-9 31-4 35 8 4 13-8 25-29 29 22 5 30 17 24 29-6 12-21 14-38 4 16 13 18 27 8 36-9 9-23 5-35-8" fill="#5d438f" stroke="#292633" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M166 186c25 17 48 38 58 63-25 7-51-1-70-18" fill="#8872b7" stroke="#292633" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M62 218c-18 7-29 4-31-7-1-9 5-14 15-15-14-6-17-17-10-25 7-7 15-5 24 0" fill="#fffdf8" stroke="#292633" stroke-width="5" stroke-linecap="round"/>
-    <path d="M176 214c16 8 25 6 28-3 3-9-3-15-13-17 13-4 17-14 11-22-6-8-15-7-25-1" fill="#fffdf8" stroke="#292633" stroke-width="5" stroke-linecap="round"/>
-    <path d="M67 66c6-26 28-43 57-44 34-2 60 17 65 48 3 18-1 34-9 48 7 21 7 54 2 86-3 17-13 26-28 25-8 12-21 17-34 6-13 10-27 6-34-6-17 2-27-8-28-25-3-31-4-65 3-86-5-16-2-36 6-52z" fill="#a998d0" stroke="#292633" stroke-width="5"/>
-    <path d="M61 113c-6 18-6 47-2 76 16 8 39 11 62 11s45-3 61-11c3-31 2-58-3-76-17 8-35 11-58 11s-43-4-60-11z" fill="#55437e" stroke="#292633" stroke-width="5"/>
-    <path d="M58 179c34 10 89 11 125 0v15c-34 12-91 12-125 0z" fill="#fffdf8" stroke="#292633" stroke-width="4"/>
-    <path d="M72 77c10-16 31-25 50-25 21 0 41 9 50 25 4 8 4 20-2 26-12 13-30 14-48 11-20 4-39 1-50-11-7-7-6-19 0-26z" fill="#fffdf8"/>
-    <ellipse cx="77" cy="100" rx="15" ry="8" fill="#efafd0" opacity=".75"/><ellipse cx="166" cy="100" rx="15" ry="8" fill="#efafd0" opacity=".75"/>
-    <ellipse cx="104" cy="86" rx="6" ry="8" fill="#292633"/><ellipse cx="139" cy="86" rx="6" ry="8" fill="#292633"/>
-    <path d="M116 95c3 3 8 3 11 0M112 108c6 4 14 4 20 0" fill="none" stroke="#292633" stroke-width="3" stroke-linecap="round"/>
-    <text x="140" y="162" fill="#fffdf8" stroke="#292633" stroke-width="1.4" font-family="Arial, sans-serif" font-weight="900" font-size="33">H</text>
-    <circle cx="115" cy="145" r="2.8" fill="#f3c95d"/><circle cx="115" cy="164" r="2.8" fill="#f3c95d"/>
-    <path d="M106 48c5-5 7-13 5-20 6 3 13 3 19 0-2 7 0 14 6 19" fill="none" stroke="#fffdf8" stroke-width="3" stroke-linecap="round"/>
-  </svg>`;
+function kuoImage() {
+  return '<img class="kuo-image" src="./assets/KU-O.png" alt="한신대학교 캐릭터 쿠오" draggable="false" />';
 }
 
 function dailyWish() {
@@ -123,7 +99,7 @@ function renderHome() {
     </div>
     <div class="kuo-stage">
       <div class="speech" id="kuoSpeech">${wish.text}</div>
-      <div class="kuo-wrap" id="kuoCharacter" tabindex="0" role="button" aria-label="쿠오 쓰다듬기">${kuoSvg()}</div>
+      <div class="kuo-wrap" id="kuoCharacter" tabindex="0" role="button" aria-label="쿠오 쓰다듬기">${kuoImage()}</div>
       <span class="stage-label">${stage.name}</span>
     </div>
     <div class="action-row">
@@ -321,7 +297,7 @@ function feedMenu(menuId) {
   state.mood = Math.min(100, state.mood + 12);
   state.intimacy = Math.min(100, state.intimacy + 8);
   saveState();
-  openModal(`<div class="feed-stage"><div class="feed-kuo kuo-wrap is-eating">${kuoSvg(true)}</div><div class="food-orb" style="background:${item.store.tone}">${item.emoji}</div><h3>${item.reaction}</h3><p>${item.name}을(를) 맛있게 먹었어요.<br>포만감 +24 · 친밀도 +8</p><button class="primary-button full-button" id="feedDone">쿠오와 하이파이브!</button></div>`);
+  openModal(`<div class="feed-stage"><div class="feed-kuo kuo-wrap is-eating">${kuoImage()}</div><div class="food-orb" style="background:${item.store.tone}">${item.emoji}</div><h3>${item.reaction}</h3><p>${item.name}을(를) 맛있게 먹었어요.<br>포만감 +24 · 친밀도 +8</p><button class="primary-button full-button" id="feedDone">쿠오와 하이파이브!</button></div>`);
   document.querySelector("#feedDone").addEventListener("click", () => { closeModal(); navigate("home"); showToast("음식 도감에 새로운 추억이 기록됐어요 ✦"); });
   playTone(760);
 }
